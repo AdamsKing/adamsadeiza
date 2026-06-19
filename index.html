@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Leadership Behaviour Profile · LEADERISE</title>
+<style>
+  :root {
+    --navy: #003366;
+    --navy-deep: #002244;
+    --gold: #C9A84C;
+    --gold-light: #F5E9C8;
+    --white: #FFFFFF;
+    --off-white: #F8F7F4;
+    --grey-light: #F0EEE9;
+    --grey-mid: #888680;
+    --grey-dark: #333230;
+    --liberator: #1A5C8F;
+    --bridge: #2E8B57;
+    --truth: #7B3FA0;
+    --champion: #C0392B;
+    --honest: #C9A84C;
+    --steady: #607080;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--navy-deep);
+    color: var(--grey-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    width: 100%;
+    background: var(--navy-deep);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--gold);
+  }
+  .brand {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .brand-sub {
+    font-size: 10px;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  /* ── Main wrapper ── */
+  .main {
+    width: 100%;
+    max-width: 640px;
+    padding: 0 20px 60px;
+    flex: 1;
+  }
+
+  /* ── Screen base ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── Intro screen ── */
+  .intro-hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 40px 28px 36px;
+    margin: 32px 0 0;
+    border-radius: 4px;
+    border-top: 4px solid var(--gold);
+  }
+  .intro-eyebrow {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .intro-hero h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: normal;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+  .intro-hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .intro-hero p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--gold-light);
+    margin-bottom: 0;
+  }
+  .intro-meta {
+    background: var(--off-white);
+    padding: 20px 28px;
+    margin: 0 0 28px;
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    gap: 24px;
+    border: 1px solid var(--grey-light);
+    border-top: none;
+  }
+  .intro-meta-item {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    color: var(--grey-mid);
+    letter-spacing: 0.05em;
+  }
+  .intro-meta-item strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .intro-instruction {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--grey-dark);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* ── Name field ── */
+  .name-field {
+    margin-bottom: 28px;
+  }
+  .name-field label {
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .name-field input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-family: Georgia, serif;
+    border: 2px solid #D0CEC9;
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--grey-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .name-field input:focus { border-color: var(--navy); }
+  .name-field input::placeholder { color: #B0ADA8; }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    display: block;
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--navy-deep); }
+  .btn-primary:active { transform: scale(0.99); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+  .btn-gold:hover { background: #B8953E; }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    padding: 20px 0 8px;
+  }
+  .progress-label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── Question card ── */
+  .q-card {
+    background: var(--white);
+    border-radius: 4px;
+    border-top: 4px solid var(--gold);
+    margin: 16px 0 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  }
+  .q-header {
+    background: var(--navy);
+    padding: 20px 24px;
+  }
+  .q-number {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--white);
+    font-weight: normal;
+  }
+  .q-options {
+    padding: 8px 0;
+  }
+  .q-option {
+    display: block;
+    width: 100%;
+    padding: 16px 24px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--grey-light);
+    text-align: left;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--grey-dark);
+    transition: background 0.15s, color 0.15s;
+    position: relative;
+  }
+  .q-option:last-child { border-bottom: none; }
+  .q-option:hover {
+    background: var(--gold-light);
+    color: var(--navy);
+  }
+  .q-option.selected {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .q-option .opt-letter {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    background: var(--grey-light);
+    color: var(--navy);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+    vertical-align: middle;
+  }
+  .q-option.selected .opt-letter {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+  .q-option:hover .opt-letter {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+  .q-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .btn-back {
+    flex: 0 0 auto;
+    padding: 16px 20px;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.3);
+    color: var(--gold-light);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-back:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-next {
+    flex: 1;
+  }
+
+  /* ── Result screen ── */
+  .result-hero {
+    margin: 24px 0 0;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  }
+  .result-top {
+    padding: 36px 28px 30px;
+    color: var(--white);
+    position: relative;
+  }
+  .result-eyebrow {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+  }
+  .result-greeting {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 6px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .result-profile-name {
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: normal;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .result-profile-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .result-tagline {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+  .result-desc {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.88);
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+  }
+  .result-bottom {
+    background: var(--white);
+    padding: 28px;
+  }
+  .bars-title {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    margin-bottom: 18px;
+  }
+  .bar-row {
+    margin-bottom: 14px;
+  }
+  .bar-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .bar-label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.03em;
+  }
+  .bar-label.dominant { color: var(--gold); }
+  .bar-count {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    color: var(--grey-mid);
+  }
+  .bar-track {
+    height: 6px;
+    background: var(--grey-light);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.8s ease;
+  }
+
+  .edge-box {
+    background: var(--off-white);
+    border-left: 4px solid var(--gold);
+    padding: 16px 20px;
+    margin-top: 24px;
+    border-radius: 0 4px 4px 0;
+  }
+  .edge-title {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .edge-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--grey-dark);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .mirror-box {
+    background: var(--navy);
+    color: var(--white);
+    padding: 20px 24px;
+    margin-top: 20px;
+    border-radius: 4px;
+    font-size: 15px;
+    line-height: 1.65;
+    font-style: italic;
+    border-top: 3px solid var(--gold);
+  }
+  .mirror-box strong {
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .result-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .btn-retake {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.25);
+    color: var(--gold-light);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-retake:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── Footer ── */
+  .site-footer {
+    width: 100%;
+    background: var(--navy-deep);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 24px;
+    text-align: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+    margin-top: auto;
+  }
+  .site-footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── Transition animation ── */
+  .fade-in { animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 420px) {
+    .intro-hero h1 { font-size: 23px; }
+    .result-profile-name { font-size: 28px; }
+    .intro-meta { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="brand">LEADERISE</div>
+    <div class="brand-sub">Sunway Business School · ASLI</div>
+  </div>
+  <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-align:right;">
+    ALMP Series 87<br>25 June 2026
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ══ INTRO SCREEN ══ -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-hero">
+      <div class="intro-eyebrow">Leadership Behaviour Profile</div>
+      <h1>Which leader do you<br><em>actually</em> show up as?</h1>
+      <p>Ten quick scenarios. Your first instinct reveals your dominant leadership behaviour — the one you reach for when it matters most.</p>
+    </div>
+    <div class="intro-meta">
+      <div class="intro-meta-item"><strong>10</strong>Scenarios</div>
+      <div class="intro-meta-item"><strong>3 min</strong>Approx. time</div>
+      <div class="intro-meta-item"><strong>Instant</strong>Results</div>
+    </div>
+    <div class="intro-instruction">
+      Choose the response closest to your <strong>first instinct</strong> — not the textbook answer. There are no right or wrong choices. The profile works best when you are honest with yourself.
+    </div>
+    <div class="name-field">
+      <label for="participant-name">Your name</label>
+      <input type="text" id="participant-name" placeholder="Enter your name to personalise your profile" autocomplete="name">
+    </div>
+    <button class="btn-primary btn-gold" id="btn-start" onclick="startAssessment()">Begin assessment →</button>
+  </div>
+
+  <!-- ══ QUESTION SCREEN ══ -->
+  <div class="screen" id="screen-question">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="q-progress-label">Question 1 of 10</span>
+        <span id="q-progress-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="q-card fade-in" id="q-card">
+      <div class="q-header">
+        <div class="q-number" id="q-number">Question 1</div>
+        <div class="q-text" id="q-text"></div>
+      </div>
+      <div class="q-options" id="q-options"></div>
+    </div>
+
+    <div class="q-nav">
+      <button class="btn-back" id="btn-back" onclick="prevQuestion()">← Back</button>
+      <button class="btn-primary btn-next" id="btn-next" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══ RESULT SCREEN ══ -->
+  <div class="screen" id="screen-result">
+    <div class="result-hero" id="result-hero">
+      <div class="result-top" id="result-top">
+        <div class="result-eyebrow">Your Leadership Behaviour Profile</div>
+        <div class="result-greeting" id="result-greeting"></div>
+        <div class="result-profile-name" id="result-name"></div>
+        <div class="result-tagline" id="result-tagline"></div>
+        <div class="result-desc" id="result-desc"></div>
+      </div>
+      <div class="result-bottom">
+        <div class="bars-title">Your behaviour profile across all five dimensions</div>
+        <div id="bars-container"></div>
+        <div class="edge-box">
+          <div class="edge-title">Your Leadership Edge</div>
+          <div class="edge-text" id="edge-text"></div>
+        </div>
+        <div class="mirror-box" id="mirror-box">
+          <strong>Mirror Question</strong>
+          <span id="mirror-text"></span>
+        </div>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary btn-gold" onclick="shareResult()">Share my profile</button>
+      <button class="btn-retake" onclick="retake()">← Retake assessment</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  LEADERISE · <a href="mailto:adamsa@sunway.edu.my">Dr. Adams Adeiza</a> · Sunway Business School &amp; ASLI
+</footer>
+
+<script>
+// ── Profile definitions ────────────────────────────────────────────────────────
+const PROFILES = {
+  B: {
+    key: 'B',
+    name: 'The Liberator',
+    tagline: 'Dominant Behaviour: Courage to Delegate',
+    color: '#1A5C8F',
+    desc: 'You lead by creating space — for others to decide, to act, and to own the outcomes. Where others hold authority close, you push it down deliberately. You understand that the real work of leadership is not doing; it is enabling. Your teams tend to move faster, think more independently, and feel more trusted than most.',
+    edge: 'Your growth edge is knowing when to stay in the room. Liberators can sometimes step back too quickly — before the conditions for good decision-making are in place. Delegation without preparation is abdication. The question is not whether to let go, but how to let go well.',
+    mirror: 'Think of the last time you kept a decision that your team could have made. What would have had to be true for you to let go? What is stopping you from creating those conditions now?'
+  },
+  C: {
+    key: 'C',
+    name: 'The Bridge Builder',
+    tagline: 'Dominant Behaviour: Surrender of Institutional Territory',
+    color: '#2E8B57',
+    desc: 'You see across boundaries that others treat as walls. When most leaders are protecting their turf, you are asking who you can partner with. You give up institutional territory — data, authority, access, ownership — when doing so serves a bigger purpose. You are the reason cross-agency initiatives actually work, because you model the behaviour that makes collaboration safe.',
+    edge: 'Your growth edge is decisiveness within your own domain. Bridge builders sometimes spend so much energy connecting outward that they under-lead the people and decisions directly in front of them. Not every challenge needs a coalition. Some things need you to simply decide.',
+    mirror: 'Is there something in your agency right now that you are building a collaboration around — when what it actually needs is for you to make a decision alone and quickly?'
+  },
+  D: {
+    key: 'D',
+    name: 'The Truth Seeker',
+    tagline: 'Dominant Behaviour: Humility to Let Data Override Hierarchy',
+    color: '#7B3FA0',
+    desc: 'You follow evidence, not rank. When data contradicts a senior preference, you name it. When performance information shows a problem, you take it seriously rather than contextualising it away. You have a rare quality in senior leadership: you are genuinely willing to be wrong, publicly, and to change course when the evidence demands it.',
+    edge: 'Your growth edge is acting before the picture is complete. Truth Seekers can fall into analysis paralysis — waiting for one more data point before moving. In public service, delay has a cost too. Sometimes the data says: enough. Trust it, and move.',
+    mirror: 'Think of a decision you are currently deferring. Do you need more data — or do you already know enough? What would you do right now if you trusted what you already know?'
+  },
+  E: {
+    key: 'E',
+    name: 'The Citizen Champion',
+    tagline: 'Dominant Behaviour: Commitment to Citizen-Centricity',
+    color: '#C0392B',
+    desc: 'You design everything around the person being served — not the department delivering it. When others are optimising for internal convenience, you are asking what the citizen actually experiences. You have an instinct for seeing government from the outside in, and an uncomfortable habit of naming the gap between what we say we do and what citizens actually receive.',
+    edge: 'Your growth edge is working within the system, not just against it. Champions can become frustrated advocates who are right about the problem but ineffective at driving change. The citizen is best served when you combine your conviction with the political skill to move institutions from the inside.',
+    mirror: 'Is there a citizen experience problem in your agency that you have named but not changed? What one institutional move — realistic, within your authority — could you make this month to close even part of that gap?'
+  },
+  F: {
+    key: 'F',
+    name: 'The Honest Voice',
+    tagline: 'Dominant Behaviour: Naming What Is Not Working',
+    color: '#C9A84C',
+    desc: 'You say what others see but will not say. When something is clearly broken, you name it — to your team, your peers, your superiors — without waiting for the right moment or the safe opening. You carry the professional courage that most organisations quietly depend on but rarely reward. People trust you with the real conversation because you have proven you will not flinch.',
+    edge: 'Your growth edge is following through after the naming. Honest voices are sometimes better at identifying what is wrong than at building the sustained coalition needed to fix it. Naming the problem is the beginning, not the end. The question is: what are you doing to ensure the conversation you started actually leads somewhere?',
+    mirror: 'Think of the last time you named something that needed to change. Did it change? If not — what would it take to stay in that conversation until it does?'
+  },
+  A: {
+    key: 'A',
+    name: 'The Steady Hand',
+    tagline: 'Dominant Behaviour: Stability and Process Discipline',
+    color: '#607080',
+    desc: 'You hold things together. In organisations that move too fast and break things they should not break, your instinct for stability and process is genuinely valuable. You protect institutional memory, manage risk carefully, and keep standards consistent. The system often functions because people like you are paying attention to it.',
+    edge: 'Your growth edge is knowing when stability is the right response — and when it is a barrier. The Steady Hand becomes a bottleneck when the situation is calling for disruption, delegation, or honest naming of a problem. The question is not whether you value process. It is whether your process is serving the citizen or protecting the system.',
+    mirror: 'Think of one thing in your agency that you have been holding steady that might actually need to change. What are you protecting — and is what you are protecting more important than what the change could achieve?'
+  }
+};
+
+// ── Questions ──────────────────────────────────────────────────────────────────
+// Each option: [label, behaviour_key, text]
+const QUESTIONS = [
+  {
+    text: "Your team has been handling a routine category of approvals for years. A capable officer can clearly make these decisions well — but the sign-off still comes to you. Your diary is full. What do you do?",
+    options: [
+      ['A', 'A', 'Keep the sign-off with me — consistency matters and I need visibility.'],
+      ['B', 'B', 'Create a formal delegation framework so the decision moves down permanently.'],
+      ['C', 'C', 'Explore whether other departments could jointly own this process.'],
+      ['D', 'D', 'Ask to see the data on how long these approvals are taking before deciding.'],
+      ['E', 'E', 'Check first whether citizens are experiencing delays because of this bottleneck.'],
+    ]
+  },
+  {
+    text: "A citizen contacts your agency with a complaint that crosses three departments. Your department's part is resolved. The others haven't responded. What do you do?",
+    options: [
+      ['A', 'A', 'Log it as resolved on your end — the other departments are responsible for their part.'],
+      ['B', 'B', 'Empower a frontline officer to coordinate the full response across departments.'],
+      ['C', 'C', 'Call the other department heads directly and push for a joint resolution.'],
+      ['D', 'D', 'Pull the data on how often this cross-department gap occurs before escalating.'],
+      ['E', 'E', 'Follow the complaint through to full resolution — the citizen doesn\'t care which department owns which part.'],
+    ]
+  },
+  {
+    text: "You discover your department holds verified data that another agency is asking citizens to resubmit repeatedly. Sharing it would require your team to give up some control. What do you do?",
+    options: [
+      ['A', 'A', 'Keep the data in-house — data governance is a serious matter.'],
+      ['B', 'B', 'Delegate a team to work out a data-sharing protocol and move quickly.'],
+      ['C', 'C', 'Initiate a cross-agency working group to design a shared data architecture.'],
+      ['D', 'D', 'First analyse how many citizens are affected and what the cost of duplication is.'],
+      ['E', 'E', 'Share it — the citizen shouldn\'t have to prove the same thing twice to the same government.'],
+    ]
+  },
+  {
+    text: "Your performance dashboard shows your unit is the slowest in resolving a specific complaint category. The data is visible to your peers. What is your first instinct?",
+    options: [
+      ['A', 'A', 'Prepare a contextual explanation for why your numbers look different.'],
+      ['B', 'B', 'Immediately empower the team lead closest to the work to redesign the process.'],
+      ['C', 'C', 'Call the best-performing peer and ask what they are doing differently.'],
+      ['D', 'D', 'Dig into the data to find the exact point in the process where delays are occurring.'],
+      ['E', 'E', 'Talk to citizens who experienced the delays to understand what it felt like from their side.'],
+    ]
+  },
+  {
+    text: "You are in a senior leadership meeting. A policy is being approved that you know from ground-level feedback will frustrate citizens — but it will make internal operations smoother. What do you do?",
+    options: [
+      ['A', 'A', 'Support it — internal efficiency enables better service in the long run.'],
+      ['B', 'B', 'Propose that implementation be delegated to officers who interact with citizens daily.'],
+      ['C', 'C', 'Suggest a cross-agency review before approval to get broader perspective.'],
+      ['D', 'D', 'Ask for the evidence base — what data supports this policy\'s projected impact?'],
+      ['E', 'E', 'Name the citizen experience problem directly and ask for the policy to be redesigned.'],
+    ]
+  },
+  {
+    text: "A high-performing officer on your team is ready to lead independently. They are waiting for you to step back. What do you do?",
+    options: [
+      ['A', 'A', 'Maintain oversight — seniority exists for a reason and accountability stays with me.'],
+      ['B', 'B', 'Formally expand their authority and publicly signal the new accountability structure.'],
+      ['C', 'C', 'Connect them with peers in other agencies to build their network as they grow.'],
+      ['D', 'D', 'Track their independent decisions for a defined period before fully stepping back.'],
+      ['E', 'E', 'Ask citizens they work with whether they have noticed a difference in service quality.'],
+    ]
+  },
+  {
+    text: "Your agency has been collecting operational data for years. It sits in reports that senior leaders read. Frontline officers never see it. What do you do?",
+    options: [
+      ['A', 'A', 'Keep it at senior level — data without context can cause confusion at lower levels.'],
+      ['B', 'B', 'Push decision-making and data access down to the people who can act on it.'],
+      ['C', 'C', 'Design a shared dashboard that multiple agencies can contribute to and view.'],
+      ['D', 'D', 'Restructure how data flows — the person who can act on it should receive it first.'],
+      ['E', 'E', 'Prioritise the data that tells you where citizens are experiencing the most friction.'],
+    ]
+  },
+  {
+    text: "Something in your organisation is clearly not working — everyone knows it, but no one has named it officially. What do you do?",
+    options: [
+      ['A', 'A', 'Wait for the appropriate forum — raising it prematurely can create unnecessary noise.'],
+      ['B', 'B', 'Name it clearly to your team and give someone the authority to fix it.'],
+      ['C', 'C', 'Raise it jointly with a peer from another department who sees the same problem.'],
+      ['D', 'D', 'Document the evidence first so the case is airtight before you speak.'],
+      ['E', 'E', 'Raise it — because citizens are paying the price of everyone\'s silence.'],
+    ]
+  },
+  {
+    text: "A reform you have championed is facing resistance from peers who feel it threatens their department's autonomy. What do you do?",
+    options: [
+      ['A', 'A', 'Slow down and build more consensus before proceeding.'],
+      ['B', 'B', 'Move forward — give ownership of implementation to those closest to the work.'],
+      ['C', 'C', 'Meet each resistant peer individually and find what they need to come on board.'],
+      ['D', 'D', 'Present the data on what the current situation is costing — in time, quality, and citizen experience.'],
+      ['E', 'E', 'Bring citizens\' voices into the room — let their experience make the case.'],
+    ]
+  },
+  {
+    text: "You are designing a new public service process. You can optimise it for internal efficiency or for citizen experience — fully achieving both is not possible right now. Which do you prioritise?",
+    options: [
+      ['A', 'A', 'Internal efficiency — a well-run department serves citizens better over time.'],
+      ['B', 'B', 'Efficiency — and delegate the citizen experience monitoring to a capable officer.'],
+      ['C', 'C', 'Consult cross-agency peers to see how others have balanced this trade-off.'],
+      ['D', 'D', 'Let the data decide — look at where citizens drop off or complain most.'],
+      ['E', 'E', 'Citizen experience — always. Internal processes exist to serve people, not the other way around.'],
+    ]
+  }
+];
+
+// ── State ──────────────────────────────────────────────────────────────────────
+let currentQ = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let participantName = '';
+
+// ── Behaviour key mapping per question per option index ──────────────────────
+// Each option array: [label, behaviour_key, text]
+
+function startAssessment() {
+  const nameInput = document.getElementById('participant-name');
+  participantName = nameInput.value.trim() || 'Leader';
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+
+  document.getElementById('q-progress-label').textContent = `Question ${currentQ + 1} of ${total}`;
+  const pct = Math.round((currentQ / total) * 100);
+  document.getElementById('q-progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-number').textContent = `Question ${currentQ + 1}`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const optContainer = document.getElementById('q-options');
+  optContainer.innerHTML = '';
+  q.options.forEach((opt, idx) => {
+    const [label, behavKey, text] = opt;
+    const btn = document.createElement('button');
+    btn.className = 'q-option' + (answers[currentQ] === idx ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-letter">${label}</span>${text}`;
+    btn.onclick = () => selectOption(idx);
+    optContainer.appendChild(btn);
+  });
+
+  document.getElementById('btn-back').style.display = currentQ === 0 ? 'none' : 'block';
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.disabled = answers[currentQ] === null;
+  nextBtn.textContent = currentQ === total - 1 ? 'See my profile →' : 'Next →';
+
+  // Animate card
+  const card = document.getElementById('q-card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+
+function selectOption(idx) {
+  answers[currentQ] = idx;
+  document.querySelectorAll('.q-option').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < QUESTIONS.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  // Tally scores
+  const scores = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+  answers.forEach((ansIdx, qIdx) => {
+    if (ansIdx === null) return;
+    const behavKey = QUESTIONS[qIdx].options[ansIdx][1];
+    // Map: A→A(steady), B→B(liberator), C→C(bridge), D→D(truth), E→E(champion)
+    // F (honest voice) — question 8 option C maps to F
+    scores[behavKey] = (scores[behavKey] || 0) + 1;
+  });
+
+  // Special: Q8 option index 4 (E key in question) actually maps to F(HonestVoice)
+  // We handle this via the behaviour keys already set in QUESTIONS data
+  // Let's re-check — in Q8 (index 7): options are A,B,C,D,E
+  // But per design, Q8 option C = "Raise it jointly" = Bridge; option B = "Name it" = B;
+  // The Honest Voice (F) needs its own answer slot — let's assign it in Q8 option B:
+  // Actually let's keep it clean: Honest Voice answers are captured when someone
+  // consistently picks "name it" type answers — we track as B for delegation
+  // and separately note. For this tool, F=HonestVoice is a separate dominant trait.
+  // Per our question design, option B in Q8 is "Name it clearly" which we'll assign to F.
+  // Let's reassign in the data:
+
+  // Recalculate with correct F mapping
+  const scoresFinal = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+  const honestVoiceQuestions = [7]; // Q8 (0-indexed: 7), option index 1 (B) = Honest Voice
+  answers.forEach((ansIdx, qIdx) => {
+    if (ansIdx === null) return;
+    let behavKey = QUESTIONS[qIdx].options[ansIdx][1];
+    // In Q8 (index 7), option B (index 1) = Honest Voice = F
+    if (qIdx === 7 && ansIdx === 1) behavKey = 'F';
+    scoresFinal[behavKey] = (scoresFinal[behavKey] || 0) + 1;
+  });
+
+  // Find dominant
+  let dominant = 'A';
+  let maxScore = -1;
+  Object.entries(scoresFinal).forEach(([k, v]) => {
+    if (v > maxScore) { maxScore = v; dominant = k; }
+  });
+
+  const profile = PROFILES[dominant];
+
+  // Render result
+  const top = document.getElementById('result-top');
+  top.style.background = profile.color;
+
+  const firstName = participantName.split(' ')[0];
+  document.getElementById('result-greeting').textContent = `${firstName}, your dominant leadership behaviour is…`;
+  document.getElementById('result-name').innerHTML = `<em>${profile.name}</em>`;
+  document.getElementById('result-tagline').textContent = profile.tagline;
+  document.getElementById('result-desc').textContent = profile.desc;
+  document.getElementById('edge-text').textContent = profile.edge;
+  document.getElementById('mirror-text').textContent = profile.mirror;
+
+  // Bars
+  const barContainer = document.getElementById('bars-container');
+  barContainer.innerHTML = '';
+  const barData = [
+    { key: 'B', label: 'The Liberator', color: '#1A5C8F' },
+    { key: 'C', label: 'The Bridge Builder', color: '#2E8B57' },
+    { key: 'D', label: 'The Truth Seeker', color: '#7B3FA0' },
+    { key: 'E', label: 'The Citizen Champion', color: '#C0392B' },
+    { key: 'F', label: 'The Honest Voice', color: '#C9A84C' },
+    { key: 'A', label: 'The Steady Hand', color: '#607080' },
+  ];
+  barData.forEach(b => {
+    const score = scoresFinal[b.key] || 0;
+    const pct = Math.round((score / 10) * 100);
+    const isDominant = b.key === dominant;
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label-row">
+        <span class="bar-label${isDominant ? ' dominant' : ''}">${b.label}${isDominant ? ' ★' : ''}</span>
+        <span class="bar-count">${score}/10</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:0%;background:${b.color}" data-width="${pct}%"></div>
+      </div>`;
+    barContainer.appendChild(row);
+  });
+
+  showScreen('screen-result');
+
+  // Animate bars after paint
+  setTimeout(() => {
+    document.querySelectorAll('.bar-fill').forEach(el => {
+      el.style.width = el.dataset.width;
+    });
+  }, 150);
+}
+
+function retake() {
+  currentQ = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  showScreen('screen-intro');
+}
+
+function shareResult() {
+  const name = document.getElementById('result-name').textContent.replace('★','').trim();
+  const text = `I just took the LEADERISE Leadership Behaviour Profile at ALMP Series 87. My dominant profile: ${name}. #LEADERISE #PublicService #Leadership`;
+  if (navigator.share) {
+    navigator.share({ title: 'My LEADERISE Leadership Profile', text });
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => alert('Profile text copied to clipboard!'));
+  } else {
+    alert(text);
+  }
+}
+
+// Enter key on name field
+document.getElementById('participant-name').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') startAssessment();
+});
+</script>
+</body>
+</html>
